@@ -2,6 +2,7 @@ import varunPhoto from '../assets/team/IMG_5972.JPG?url';
 import ponnurajPhoto from '../assets/team/ponnuraj.jpeg';
 import aakashPhoto from '../assets/team/aakashraj-s.png';
 import kishorePhoto from '../assets/team/kishore-kv.jpeg';
+import vishnuPhoto from '../assets/team/vishnu.jpeg'
 
 
 export const teamData = [
@@ -70,6 +71,16 @@ export const teamData = [
     division: "Operations & HR",
     github: "https://github.com/SG-2111",
     linkedin: "https://www.linkedin.com/in/sanjana-gokulnath-595283372"
+  },
+  {
+    id: "vishnu-priyan-p",
+    name: "Vishnu Priyan P",
+    image: vishnuPhoto,
+    role: "Event Coordinator",
+    category: "events",
+    division: "Events & Operations",
+    github: "https://github.com/vishnupriyan659",
+    linkedin: "https://www.linkedin.com/in/vishnu-priyan-p-b33364380?utm_source=share_via&utm_content=profile&utm_medium=member_android"
   },
   {
     id: "khathija-farah-s",
@@ -145,15 +156,6 @@ export const teamData = [
     linkedin: "https://www.linkedin.com/in/jos-agaciya"
   },
   {
-    id: "semmozhi-a",
-    name: "Semmozhi A",
-    role: "Designer",
-    category: "creative",
-    division: "Creative & Design",
-    github: "https://github.com/Semmozhi2008-04-13",
-    linkedin: "http://www.linkedin.com/in/semmozhi"
-  },
-  {
     id: "ramanathan-manikandan",
     name: "Ramanathan Manikandan",
     role: "Public Speaker",
@@ -177,15 +179,6 @@ export const teamData = [
     role: "Tech Coordinator",
     category: "technical",
     division: "Technical Core",
-    github: "https://github.com",
-    linkedin: "https://linkedin.com"
-  },
-  {
-    id: "vishnu-priyan-p",
-    name: "Vishnu Priyan P",
-    role: "Event Coordinator",
-    category: "events",
-    division: "Events & Operations",
     github: "https://github.com",
     linkedin: "https://linkedin.com"
   },
