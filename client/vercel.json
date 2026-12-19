@@ -2,7 +2,57 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/apply",
+      "destination": "/recruitment/apply",
+      "permanent": true
+    },
+    {
+      "source": "/events/all",
+      "destination": "/all-events",
+      "permanent": true
+    },
+    {
+      "source": "/login",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/auth",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/sign-in",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/sign-up",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/profile",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/sso-callback",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }

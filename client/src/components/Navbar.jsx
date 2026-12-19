@@ -1,10 +1,49 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import logoImg from '../assets/logo.png';
+import { SantaHat } from './Festive';
 import { Home, Calendar, Users, UserPlus, Mail } from 'lucide-react';
+
+// Gold highlight that slides to whichever nav button is active.
+function useSlidingPill(activePage) {
+  const navRef = useRef(null);
+  const [box, setBox] = useState(null);
+
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const measure = () => {
+      const button = nav.querySelector(`[data-nav="${activePage}"]`);
+      setBox(
+        button && button.offsetWidth
+          ? { left: button.offsetLeft, top: button.offsetTop, width: button.offsetWidth, height: button.offsetHeight }
+          : null
+      );
+    };
+    measure();
+    // Buttons change width on mobile as their labels open and close.
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    nav.querySelectorAll('[data-nav]').forEach((button) => observer.observe(button));
+    return () => observer.disconnect();
+  }, [activePage]);
+
+  const pill = box && (
+    <span
+      aria-hidden="true"
+      data-snow="pill"
+      style={box}
+      className="absolute rounded-full bg-[#FFCC00] shadow-sm shadow-[#FFCC00]/25 transition-all duration-500 ease-out motion-reduce:transition-none pointer-events-none"
+    />
+  );
+
+  return [navRef, pill];
+}
 
 export default function Navbar({ activePage, setActivePage, introCompleted = true }) {
   const [scrolled, setScrolled] = useState(false);
   const isFirstMount = useRef(true);
+  const [desktopNavRef, desktopPill] = useSlidingPill(activePage);
+  const [mobileNavRef, mobilePill] = useSlidingPill(activePage);
 
   useEffect(() => {
     if (introCompleted) {
@@ -39,7 +78,7 @@ export default function Navbar({ activePage, setActivePage, introCompleted = tru
   return (
     <>
       {/* Top Header: On mobile transparent with brand logo + tagline; on desktop shows full mechanical capsule navbar */}
-      <header className="fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-4 sm:px-6 pt-3.5 sm:pt-4 pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-4 sm:px-6 pointer-events-none pt-3.5 sm:pt-4">
         
         {/* Mobile Top Brand Header: Logo + Tagline with NO navbar background */}
         <div 
@@ -53,11 +92,14 @@ export default function Navbar({ activePage, setActivePage, introCompleted = tru
             aria-label="Celestius CIT Homepage"
             title="Celestius · Chennai Institute of Technology"
           >
-            <img 
+            <span className="relative inline-block">
+              <img 
               src={logoImg} 
               alt="Celestius · Chennai Institute of Technology" 
               className="h-7 w-auto object-contain drop-shadow-[0_0_12px_rgba(255,204,0,0.3)] transition-transform duration-200 active:scale-95"
             />
+              <SantaHat className="-top-2.5 -left-2.5 w-5 -rotate-[25deg]" />
+            </span>
             <span className="font-mono text-[9px] text-zinc-400 group-hover:text-zinc-200 tracking-wider transition-colors">
               Innovate. Build. Collaborate
             </span>
@@ -96,6 +138,7 @@ export default function Navbar({ activePage, setActivePage, introCompleted = tru
 
           {/* Main Navbar Capsule */}
           <div 
+            data-snow
             className={`w-full transition-all duration-300 relative p-[1px] ${
               scrolled 
                 ? 'rounded-2xl bg-gradient-to-r from-[#FFCC00]/15 via-white/[0.07] to-[#FFCC00]/15 shadow-[0_16px_40px_rgba(0,0,0,0.85)]' 
@@ -143,27 +186,33 @@ export default function Navbar({ activePage, setActivePage, introCompleted = tru
                   aria-label="Celestius CIT Homepage"
                   title="Celestius · Chennai Institute of Technology"
                 >
-                  <img 
+                  <span className="relative inline-block">
+                    <img 
                     src={logoImg} 
                     alt="Celestius · Chennai Institute of Technology" 
                     className="h-7 sm:h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_0_12px_rgba(255,204,0,0.3)]"
                   />
+                    <SantaHat className="-top-1.5 left-0.5 w-5 -rotate-[25deg]" />
+                  </span>
                   <span className="font-mono text-[9.5px] sm:text-[10px] text-zinc-400 group-hover:text-zinc-200 tracking-wider transition-colors">
                     Innovate. Build. Collaborate
                   </span>
                 </button>
 
                 {/* Desktop Nav Items (Pixel Pill Tabs with Glass Dock) */}
-                <nav className="flex items-center gap-1 bg-black/40 backdrop-blur-md p-1.5 rounded-full border border-white/10 shadow-inner">
+                <nav ref={desktopNavRef} className="relative flex items-center gap-1 bg-black/40 backdrop-blur-md p-1.5 rounded-full border border-white/10 shadow-inner">
+                  {desktopPill}
                   {navItems.map((item) => {
                     const isActive = activePage === item.id;
                     return (
                       <button
                         key={item.id}
+                        data-nav={item.id}
+                        data-no-snow
                         onClick={() => handleNavClick(item.id)}
-                        className={`font-mono text-xs px-4 py-1.5 rounded-full transition-all duration-200 flex items-center justify-center tracking-wider cursor-pointer select-none ${
+                        className={`relative z-10 font-mono text-xs px-4 py-1.5 rounded-full transition-all duration-200 flex items-center justify-center tracking-wider cursor-pointer select-none ${
                           isActive
-                            ? 'bg-[#FFCC00] text-black font-bold shadow-sm shadow-[#FFCC00]/25'
+                            ? 'text-black font-bold'
                             : 'text-zinc-400 hover:text-white hover:bg-white/10'
                         }`}
                       >
@@ -195,19 +244,22 @@ export default function Navbar({ activePage, setActivePage, introCompleted = tru
         }`}
         style={{ bottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))' }}
       >
-        <div className="flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-full bg-[#08080c]/90 backdrop-blur-2xl border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.9),0_0_20px_rgba(255,204,0,0.06)] max-w-[calc(100vw-20px)]">
+        <div ref={mobileNavRef} data-snow className="relative flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-full bg-[#08080c]/90 backdrop-blur-2xl border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.9),0_0_20px_rgba(255,204,0,0.06)] max-w-[calc(100vw-20px)]">
+          {mobilePill}
           {navItems.map((item) => {
             const isActive = activePage === item.id;
             const IconComponent = item.icon;
             return (
               <button
                 key={item.id}
+                data-nav={item.id}
+                data-no-snow
                 onClick={() => handleNavClick(item.id)}
                 aria-label={item.label}
-                className={`flex items-center justify-center rounded-full transition-all duration-300 ease-out select-none cursor-pointer active:scale-95 ${
+                className={`relative z-10 flex items-center justify-center rounded-full transition-all duration-300 ease-out select-none cursor-pointer active:scale-95 ${
                   isActive
-                    ? 'bg-[#FFCC00] text-black font-semibold shadow-[0_0_16px_rgba(255,204,0,0.35)] px-3.5 py-2'
-                    : 'text-zinc-400 hover:text-white hover:bg-white/5 w-10 h-10'
+                    ? 'text-black font-semibold px-3.5 py-2'
+                    : 'text-zinc-400 hover:text-white hover:bg-white/5 w-11 h-11'
                 }`}
               >
                 <IconComponent className="w-4 h-4 shrink-0 transition-transform duration-200" />

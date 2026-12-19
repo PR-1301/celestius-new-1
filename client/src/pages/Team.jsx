@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { teamData } from '../data/teamData';
 import logoImg from '../assets/logo.png';
+import { SantaHat } from '../components/Festive';
 
 // Dynamic Bi-directional Scroll Reveal Component
 function ScrollReveal({
@@ -758,11 +759,14 @@ export default function Team({ introCompleted = true, setActivePage }) {
                       >
                         {/* Refined Club Logo & Tech Community Subtitle */}
                         <div className="relative z-10 flex flex-col items-center justify-center pt-0.5 pb-1">
-                          <img 
+                          <span className="relative inline-flex shrink-0">
+                            <img 
                             src={logoImg} 
                             alt="Celestius Logo" 
                             className="h-8 sm:h-9 w-auto object-contain drop-shadow-sm" 
                           />
+                            <SantaHat className="-top-3 -left-2.5 w-6 -rotate-[25deg]" />
+                          </span>
                           <span className="font-mono text-[9px] font-black text-black tracking-[0.22em] uppercase mt-1 select-none">
                             TECH COMMUNITY
                           </span>
@@ -797,7 +801,7 @@ export default function Team({ introCompleted = true, setActivePage }) {
                             {member.image ? (
                               <img
                                 src={member.image}
-                                alt={`${member.name}, ${member.role}`}
+                                alt={`${member.name}, ${member.role}`} loading="lazy" decoding="async"
                                 className="w-full h-full object-cover object-top"
                                 loading="lazy"
                               />

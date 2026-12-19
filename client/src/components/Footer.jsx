@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import logoImg from '../assets/logo.png';
+import { SantaHat } from './Festive';
 import { 
   Github, 
   Linkedin, 
@@ -44,11 +45,14 @@ export default function Footer({ setActivePage }) {
           <div className="md:col-span-6 space-y-5">
             {/* Logo + Motto Below (matching Navbar) */}
             <div className="flex flex-col items-start gap-1">
-              <img 
+              <span className="relative inline-flex shrink-0">
+                <img 
                 src={logoImg} 
                 alt="Celestius · Chennai Institute of Technology" 
                 className="h-8 sm:h-9 w-auto object-contain shrink-0 drop-shadow-[0_0_12px_rgba(255,204,0,0.3)]"
               />
+                <SantaHat className="-top-3 -left-2.5 w-6 -rotate-[25deg]" />
+              </span>
               <span className="font-mono text-[10px] sm:text-[11px] text-zinc-400 tracking-wider">
                 Innovate. Build. Collaborate.
               </span>

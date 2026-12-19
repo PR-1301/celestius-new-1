@@ -29,6 +29,7 @@ import {
 import promptVerse1Logo from '../assets/prompt-verse-dark-logo.png';
 import promptVerse2Logo from '../assets/prompt-verse-2-dark-logo-wbg-minimal(compressed).png';
 import deadlockCoverImg from '../assets/deadlock-event-cover.png';
+import { GALLERY_ALT } from '../data/galleryAlt';
 import deadlockPhotoImg from '../assets/deadlock-event.jpg';
 
 // Dynamically import all images from assets/gallery preserving their original aspect ratios
@@ -42,6 +43,7 @@ const galleryPhotos = Object.entries(galleryModules)
   .map(([path, src], index) => ({
     id: `gallery-photo-${index}`,
     src,
+    alt: GALLERY_ALT[path.split('/').pop()] || 'Photo from a Celestius event',
   }));
 
 // Helper function: Fisher-Yates shuffle algorithm
@@ -582,7 +584,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
   }, []);
 
   // Refined Intro Animations for buttery page transitions
-  const getAnimStyle = (animName, delaySec, duration = '0.55s') => {
+  const getAnimStyle = (animName, delaySec, duration = '0.3s') => {
     if (!introCompleted) {
       return { opacity: 0 };
     }
@@ -603,7 +605,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
       opacity: isRevealed ? 1 : 0,
       transform: isRevealed ? 'translate(0, 0)' : transformHidden,
       filter: isRevealed ? 'blur(0px)' : 'blur(3px)',
-      transition: `opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) ${delaySec}s, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) ${delaySec}s, filter 0.65s cubic-bezier(0.16, 1, 0.3, 1) ${delaySec}s`,
+      transition: `opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1) ${delaySec}s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) ${delaySec}s, filter 0.3s cubic-bezier(0.16, 1, 0.3, 1) ${delaySec}s`,
       willChange: 'opacity, transform, filter',
     };
   };
@@ -643,9 +645,6 @@ export default function Events({ introCompleted = true, setActivePage }) {
     }
   }, [isSpatialOpen, isGridOpen, activePhotoIndex]);
 
-  // Dynamic Live Status for LARPER OR CODER (Live until 13 Nov 2026 23:59:59 IST)
-  const isLocLive = new Date() <= new Date('2026-11-13T23:59:59+05:30');
-
   const currentPhoto = activePhotoIndex !== null ? galleryPhotos[activePhotoIndex] : null;
 
   // Single Cohesive Organic Flow (Fixed natural drift across any number of columns)
@@ -667,7 +666,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
         data-scroll-id="events-hero"
         className="relative flex flex-col lg:flex-row items-center justify-between gap-10 sm:gap-14 pt-2"
         style={{
-          ...getAnimStyle('eventsHeroReveal', 0.02, '0.65s'),
+          ...getAnimStyle('eventsHeroReveal', 0.02, '0.3s'),
           ...getScrollStyle('events-hero', 'up', 0.02)
         }}
       >
@@ -677,7 +676,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
             className="text-3xl sm:text-5xl lg:text-6xl text-white uppercase font-bold tracking-tight leading-[1.1]"
             style={{ 
               fontFamily: "'VT323', monospace",
-              ...getAnimStyle('recruitTitleReveal', 0.04, '0.65s')
+              ...getAnimStyle('recruitTitleReveal', 0.04, '0.3s')
             }}
           >
             Relive the Memories in <span className="text-[#FFCC00]">Full-Screen 3D</span>
@@ -685,7 +684,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
 
           <p 
             className="text-zinc-300 font-sans text-sm sm:text-base leading-relaxed"
-            style={getAnimStyle('eventsDeckRise', 0.08, '0.6s')}
+            style={getAnimStyle('eventsDeckRise', 0.08, '0.3s')}
           >
             Step inside our zero-gravity 3D spatial vault or explore our complete archive. Relive hackathons, workshops, and team milestones in an unrestricted perspective with smooth navigation.
           </p>
@@ -693,7 +692,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
           {/* Simple & Minimal Capsule Switcher */}
           <div 
             className="pt-2 inline-flex items-center"
-            style={getAnimStyle('eventsDeckRise', 0.12, '0.6s')}
+            style={getAnimStyle('eventsDeckRise', 0.12, '0.3s')}
           >
             <div className="inline-flex items-center p-1 sm:p-1.5 rounded-full bg-black/60 border border-white/10 backdrop-blur-xl">
               {/* Primary: Spatial Vault */}
@@ -722,22 +721,22 @@ export default function Events({ introCompleted = true, setActivePage }) {
         <div 
           onClick={launchSpatialVault}
           className="relative w-72 sm:w-96 h-72 sm:h-84 flex items-center justify-center cursor-pointer group/fan"
-          style={getAnimStyle('eventsStackPop', 0.1, '0.7s')}
+          style={getAnimStyle('eventsStackPop', 0.1, '0.3s')}
           title="Click to launch 3D Memory Vault"
         >
           {/* Back Card Left */}
           <div className="absolute w-44 sm:w-52 h-56 sm:h-64 rounded-2xl overflow-hidden border border-white/20 shadow-2xl -rotate-6 -translate-x-6 sm:-translate-x-8 -translate-y-1 opacity-70 group-hover/fan:-translate-x-24 sm:group-hover/fan:-translate-x-32 group-hover/fan:-rotate-16 group-hover/fan:-translate-y-3 group-hover/fan:opacity-100 transition-all duration-500 ease-out">
-            <img src={galleryPhotos[9]?.src} alt="Preview" className="w-full h-full object-cover" />
+            <img src={galleryPhotos[9]?.src} alt={galleryPhotos[9]?.alt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
           </div>
 
           {/* Back Card Right */}
           <div className="absolute w-44 sm:w-52 h-56 sm:h-64 rounded-2xl overflow-hidden border border-white/20 shadow-2xl rotate-6 translate-x-6 sm:translate-x-8 -translate-y-1 opacity-70 group-hover/fan:translate-x-24 sm:group-hover/fan:translate-x-32 group-hover/fan:rotate-16 group-hover/fan:-translate-y-3 group-hover/fan:opacity-100 transition-all duration-500 ease-out">
-            <img src={galleryPhotos[2]?.src} alt="Preview" className="w-full h-full object-cover" />
+            <img src={galleryPhotos[2]?.src} alt={galleryPhotos[2]?.alt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
           </div>
 
           {/* Front Center Card */}
           <div className="relative w-48 sm:w-56 h-60 sm:h-72 rounded-2xl overflow-hidden border border-white/25 group-hover/fan:border-white/40 shadow-[0_25px_60px_rgba(0,0,0,0.9)] rotate-0 group-hover/fan:scale-105 group-hover/fan:shadow-[0_35px_80px_rgba(0,0,0,0.95)] transition-all duration-500 ease-out z-10">
-            <img src={galleryPhotos[1]?.src} alt="Preview" className="w-full h-full object-cover" />
+            <img src={galleryPhotos[1]?.src} alt={galleryPhotos[1]?.alt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-4">
               <span className="font-mono text-[10px] text-[#FFCC00] font-bold">[CLICK TO ENTER 3D]</span>
             </div>
@@ -750,7 +749,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
         data-scroll-id="divider-1"
         className="border-t border-white/10 w-full" 
         style={{
-          ...getAnimStyle('recruitSlideLeft', 0.16, '0.6s'),
+          ...getAnimStyle('recruitSlideLeft', 0.16, '0.3s'),
           ...getScrollStyle('divider-1', 'up', 0.05)
         }}
       />
@@ -767,7 +766,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
           className="font-ndot text-4xl sm:text-6xl lg:text-7xl text-white tracking-tight uppercase leading-[1.08]"
           style={{ 
             fontFamily: "'VT323', monospace",
-            ...getAnimStyle('recruitTitleReveal', 0.18, '0.7s')
+            ...getAnimStyle('recruitTitleReveal', 0.18, '0.3s')
           }}
         >
           EVENT <span className="text-[#FFCC00]">CHRONICLES</span>
@@ -775,7 +774,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
 
         <p 
           className="text-sm sm:text-base text-zinc-300 font-sans leading-relaxed max-w-2xl mx-auto"
-          style={getAnimStyle('recruitSlideLeft', 0.22, '0.65s')}
+          style={getAnimStyle('recruitSlideLeft', 0.22, '0.3s')}
         >
           From landmark hackathons and hands-on technical workshops that defined our journey, to high-octane symposiums on the horizon—explore what we have built and what's arriving next at Chennai Institute of Technology.
         </p>
@@ -786,7 +785,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
         data-scroll-id="divider-2"
         className="border-t border-white/10 w-full" 
         style={{
-          ...getAnimStyle('recruitSlideLeft', 0.26, '0.6s'),
+          ...getAnimStyle('recruitSlideLeft', 0.26, '0.3s'),
           ...getScrollStyle('divider-2', 'up', 0.05)
         }}
       />
@@ -796,7 +795,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
         data-scroll-id="loc-console"
         className="relative pt-2"
         style={{
-          ...getAnimStyle('recruitSlideLeft', 0.28, '0.75s'),
+          ...getAnimStyle('recruitSlideLeft', 0.28, '0.3s'),
           ...getScrollStyle('loc-console', 'up', 0.1)
         }}
       >
@@ -821,13 +820,10 @@ export default function Events({ introCompleted = true, setActivePage }) {
           <div className="relative z-10 p-6 sm:p-10 border-b border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl text-left">
               <div className="flex flex-wrap items-center gap-3">
-                {/* Dynamic Live Badge until Nov 13, 2026 */}
-                {isLocLive && (
-                  <div className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 font-mono text-[10px] text-emerald-400 font-bold uppercase tracking-wider flex items-center gap-1.5 shrink-0 shadow-[0_0_15px_rgba(52,211,153,0.2)]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>LIVE EVENT</span>
-                  </div>
-                )}
+                <div className="px-3 py-1 rounded-full bg-[#F26B3A]/15 border border-[#F26B3A]/30 font-mono text-[10px] text-[#F26B3A] font-bold uppercase tracking-wider flex items-center gap-1.5 shrink-0">
+                  <Check className="w-3 h-3 stroke-[2.5]" />
+                  <span>CONCLUDED</span>
+                </div>
                 
                 <span className="font-mono text-xs tracking-widest text-[#F26B3A] uppercase font-bold">
                   CELESTIUS DUO CODING CRUCIBLE
@@ -844,7 +840,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                   <source srcSet="/loc-logo.webp" type="image/webp" />
                   <img 
                     src="/loc-logo.png" 
-                    alt="LARPER OR CODER" 
+                    alt="LARPER OR CODER event logo" 
                     className="h-14 sm:h-20 lg:h-24 w-auto object-contain max-w-[280px] sm:max-w-[380px] lg:max-w-[420px] transition-transform duration-300 group-hover/loc:scale-[1.02]"
                   />
                 </picture>
@@ -875,20 +871,11 @@ export default function Events({ introCompleted = true, setActivePage }) {
               </div>
 
               <div className="text-left font-mono">
-                {isLocLive ? (
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-[10px] text-emerald-400 font-bold tracking-widest uppercase">
-                      PORTAL ACTIVE
-                    </span>
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2">
                     <span className="text-[10px] text-zinc-400 font-bold tracking-widest uppercase">
                       ARCHIVE PORTAL
                     </span>
                   </div>
-                )}
                 <div className="text-sm sm:text-base font-bold text-white group-hover/portal:text-[#F26B3A] transition-colors uppercase tracking-wider">
                   VISIT LOC SITE
                 </div>
@@ -1029,7 +1016,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
         data-scroll-id="divider-loc"
         className="border-t border-white/10 w-full" 
         style={{
-          ...getAnimStyle('recruitSlideLeft', 0.28, '0.6s'),
+          ...getAnimStyle('recruitSlideLeft', 0.28, '0.3s'),
           ...getScrollStyle('divider-loc', 'up', 0.05)
         }}
       />
@@ -1039,7 +1026,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
         data-scroll-id="promptverse-console"
         className="relative pt-2"
         style={{
-          ...getAnimStyle('recruitSlideLeft', 0.28, '0.75s'),
+          ...getAnimStyle('recruitSlideLeft', 0.28, '0.3s'),
           ...getScrollStyle('promptverse-console', 'up', 0.1)
         }}
       >
@@ -1139,7 +1126,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                   <div className="pt-1 pb-1">
                     <img 
                       src={promptVerse1Logo} 
-                      alt="Prompt Verse 1.0" 
+                      alt="Prompt Verse 1.0 logo" 
                       className="h-10 sm:h-12 w-auto object-contain max-w-[280px] sm:max-w-[340px] drop-shadow-[0_4px_20px_rgba(168,85,247,0.3)]"
                     />
                   </div>
@@ -1225,7 +1212,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                   <div className="pt-1 pb-1">
                     <img 
                       src={promptVerse2Logo} 
-                      alt="Prompt Verse 2.0" 
+                      alt="Prompt Verse 2.0 logo" 
                       className="h-10 sm:h-12 w-auto object-contain max-w-[290px] sm:max-w-[350px] drop-shadow-[0_4px_20px_rgba(255,204,0,0.3)]"
                     />
                   </div>
@@ -1325,7 +1312,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
         data-scroll-id="divider-3"
         className="border-t border-white/10 w-full" 
         style={{
-          ...getAnimStyle('recruitSlideLeft', 0.32, '0.6s'),
+          ...getAnimStyle('recruitSlideLeft', 0.32, '0.3s'),
           ...getScrollStyle('divider-3', 'up', 0.05)
         }}
       />
@@ -1335,7 +1322,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
         data-scroll-id="deadlock-arena"
         className="relative pt-4"
         style={{
-          ...getAnimStyle('recruitSlideLeft', 0.32, '0.75s'),
+          ...getAnimStyle('recruitSlideLeft', 0.32, '0.3s'),
           ...getScrollStyle('deadlock-arena', 'up', 0.1)
         }}
       >
@@ -1386,7 +1373,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                     <div className="relative rounded-2xl overflow-hidden border border-cyan-400/40 shadow-[0_12px_40px_rgba(6,182,212,0.25)] bg-black/60 p-1">
                       <img 
                         src={deadlockCoverImg} 
-                        alt="Deadlock Event" 
+                        alt="Deadlock competitive programming event cover" 
                         className="h-20 sm:h-24 w-auto object-contain rounded-xl"
                       />
                     </div>
@@ -1407,7 +1394,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                 <div className="relative rounded-3xl overflow-hidden border border-white/15 hover:border-cyan-400/40 shadow-[0_20px_60px_rgba(0,0,0,0.85)] transition-colors duration-500 group/photo">
                   <img 
                     src={deadlockPhotoImg} 
-                    alt="DeadLock at CIT" 
+                    alt="Participants at the Deadlock coding event at CIT" loading="lazy" decoding="async" 
                     className="w-full aspect-[16/10] object-cover transition-transform duration-700 ease-out group-hover/photo:scale-105"
                   />
                 </div>
@@ -1493,7 +1480,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
       <section 
         data-scroll-id="all-events-conducted"
         className="relative border-t border-white/10 pt-16 sm:pt-20 text-left overflow-visible"
-        style={getAnimStyle('eventsDeckRise', 0.16, '0.6s')}
+        style={getAnimStyle('eventsDeckRise', 0.16, '0.3s')}
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
           
@@ -1590,7 +1577,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                 >
                   <img 
                     src={photo.src} 
-                    alt="Past Event"
+                    alt={photo.alt}
                     loading="lazy"
                     className="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-105"
                   />
@@ -1694,7 +1681,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                           >
                             <img 
                               src={photo.src} 
-                              alt="Past Event" 
+                              alt={photo.alt} 
                               loading="lazy" 
                               className="w-full h-auto block object-cover" 
                             />
@@ -1769,7 +1756,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
             <div className="relative group inline-block">
               <img 
                 src={currentPhoto.src} 
-                alt="Past Event"
+                alt={currentPhoto.alt}
                 className="max-h-[70vh] sm:max-h-[76vh] w-auto max-w-[85vw] sm:max-w-[76vw] object-contain block rounded-2xl sm:rounded-3xl border border-white/20 shadow-[0_25px_80px_rgba(0,0,0,0.95)] select-none"
               />
             </div>

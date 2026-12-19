@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&display=swap');
 
 .font-ndot {
   font-family: 'VT323', monospace !important;
@@ -1892,3 +1890,116 @@
   }
 }
 
+
+/* Santa hats on the logos show only while the festive layer is on */
+.festive-hat { display: none; }
+[data-festive] .festive-hat { display: block; }
+
+/* Readability: no label below 12px, and lighter greys on the dark background */
+.text-\[8px\], .text-\[9px\], .text-\[9\.5px\], .text-\[10px\], .text-\[10\.5px\], .text-\[11px\] {
+  font-size: 12px !important;
+}
+.text-zinc-500 { color: #a1a1aa !important; }
+.text-zinc-600 { color: #8b8b95 !important; }
+
+/* Touch screens: comfortable tap targets */
+@media (pointer: coarse) {
+  main button, main a[class*="rounded"], footer a[class*="rounded"], footer button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Keyboard users can see where they are */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #ffffff !important;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Walking Santa */
+.santa-walk { left: 2%; animation: santaWalk 36s linear infinite; }
+.santa-face { animation: santaTurn 36s step-end infinite; }
+.santa-bob { animation: santaBob 0.4s ease-in-out infinite alternate; }
+.santa-leg { transform-origin: 46px 72px; animation: santaStep 0.8s ease-in-out infinite; }
+.santa-leg-back { transform-origin: 35px 72px; animation-delay: -0.4s; }
+.santa-wave { transform-origin: 52px 48px; animation: santaWave 0.9s ease-in-out infinite; }
+.santa-bubble { animation: santaPop 0.25s ease-out both; }
+.santa-gift { animation: santaToss 3s ease-out both; }
+/* He stops walking while you are saying hello */
+.santa-greeting, .santa-greeting .santa-face { animation-play-state: paused; }
+.santa-walk:hover, .santa-walk:hover .santa-face, .santa-walk:hover .santa-leg, .santa-walk:hover .santa-bob {
+  animation-play-state: paused;
+}
+@keyframes santaWalk { 0%, 100% { left: 2%; } 50% { left: calc(98% - 80px); } }
+@keyframes santaTurn { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+@keyframes santaBob { to { transform: translateY(-3px); } }
+@keyframes santaStep { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
+@keyframes santaWave { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(16deg); } }
+@keyframes santaPop { from { opacity: 0; } }
+@keyframes santaToss {
+  0% { transform: translate(-50%, 0) scale(0.4); opacity: 0; }
+  12% { transform: translate(calc(var(--gift-x) * 0.5 - 50%), -34px) rotate(180deg) scale(1); opacity: 1; }
+  28% { transform: translate(calc(var(--gift-x) - 50%), 34px) rotate(360deg); }
+  34% { transform: translate(calc(var(--gift-x) - 50%), 26px) rotate(360deg); }
+  40%, 85% { transform: translate(calc(var(--gift-x) - 50%), 34px) rotate(360deg); opacity: 1; }
+  100% { transform: translate(calc(var(--gift-x) - 50%), 34px) rotate(360deg); opacity: 0; }
+}
+
+/* 404 page. Entrance keyframes only set "from", so the resting state is the normal style. */
+.nf-drop { animation: nfDrop 0.9s cubic-bezier(0.34, 1.45, 0.64, 1) both; }
+.nf-rise { animation: nfRise 1s cubic-bezier(0.34, 1.4, 0.64, 1) 0.35s both; }
+.nf-float { animation: nfFloat 4.5s ease-in-out 1.4s infinite; }
+.nf-shake { animation: nfShake 0.7s ease-in-out; }
+.nf-sign { transform-origin: 50px 62px; animation: nfSign 1.6s ease-in-out 1.2s both; }
+.nf-letter { animation: nfUp 0.45s cubic-bezier(0.34, 1.6, 0.64, 1) both; }
+.nf-up { animation: nfUp 0.6s ease-out both; }
+.nf-pop { animation: nfPop 0.6s cubic-bezier(0.34, 1.7, 0.64, 1) both; }
+.nf-spin { animation: nfSpin 1.6s cubic-bezier(0.34, 1.3, 0.64, 1) 0.6s both; }
+.nf-sleigh { left: -14rem; animation: nfSleigh 11s linear 1.8s infinite; }
+.nf-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: #ffe066;
+  box-shadow: 0 0 8px #ffcc00;
+  animation: nfTwinkle 3s ease-in-out infinite;
+}
+.nf-flake {
+  position: absolute;
+  top: -6px;
+  border-radius: 9999px;
+  background: #fff;
+  animation: nfFall linear infinite;
+}
+@keyframes nfDrop { from { opacity: 0; transform: translateY(-140px) rotate(-12deg); } }
+@keyframes nfRise { from { opacity: 0; transform: translateY(90px) scale(0.3) rotate(-200deg); } }
+@keyframes nfFloat { 50% { transform: translateY(-10px); } }
+@keyframes nfShake { 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(3deg); } }
+@keyframes nfSign { 0% { transform: rotate(-14deg); } 30% { transform: rotate(10deg); } 55% { transform: rotate(-6deg); } 78% { transform: rotate(3deg); } 100% { transform: rotate(0); } }
+@keyframes nfUp { from { opacity: 0; transform: translateY(22px); } }
+@keyframes nfPop { from { opacity: 0; transform: scale(0.5); } }
+@keyframes nfSpin { from { transform: rotate(-540deg); } }
+@keyframes nfSleigh { 0% { transform: translate(0, 40px); } 60%, 100% { transform: translate(calc(100vw + 28rem), -40px); } }
+@keyframes nfTwinkle { 50% { opacity: 0.15; transform: scale(0.6); } }
+@keyframes nfFall {
+  from { translate: 0 0; }
+  50% { translate: 8px 130px; }
+  to { translate: -4px 270px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-drop, .nf-rise, .nf-float, .nf-shake, .nf-sign, .nf-letter, .nf-up, .nf-pop, .nf-spin, .nf-star, .nf-flake { animation: none; }
+  .nf-flake { top: 40%; }
+  .nf-sleigh { display: none; }
+}

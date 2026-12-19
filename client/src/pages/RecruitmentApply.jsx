@@ -959,7 +959,7 @@ export default function RecruitmentApply({
   }, [introCompleted]);
 
   // Refined Intro-aware Staged Animation Style
-  const getAnimStyle = (delaySec, duration = '0.65s') => {
+  const getAnimStyle = (delaySec, duration = '0.3s') => {
     if (!introCompleted) {
       return { opacity: 0 };
     }
@@ -2351,7 +2351,7 @@ export default function RecruitmentApply({
                   {/* Expanding Shockwave Ring 2 */}
                   <div 
                     className="absolute -inset-3 rounded-full border border-emerald-400/20 pointer-events-none"
-                    style={{ animation: 'submissionPulseRing 2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s infinite' }}
+                    style={{ animation: 'submissionPulseRing 2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.16s infinite' }}
                   />
                   
                   {/* Glowing Emerald Aura */}
@@ -2360,7 +2360,7 @@ export default function RecruitmentApply({
                   {/* Main Animated SVG Checkmark Badge */}
                   <div 
                     className="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-500/20 via-emerald-900/30 to-emerald-950/70 border border-emerald-400/40 flex items-center justify-center shadow-[0_0_35px_rgba(16,185,129,0.35)]"
-                    style={{ animation: 'submissionBadgePop 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards' }}
+                    style={{ animation: 'submissionBadgePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards' }}
                   >
                     <svg className="w-12 h-12" viewBox="0 0 52 52" fill="none">
                       {/* Background circle track */}
@@ -2386,7 +2386,7 @@ export default function RecruitmentApply({
                           strokeDashoffset: 140,
                           transformOrigin: 'center',
                           transform: 'rotate(-90deg)',
-                          animation: 'drawCheckCircle 0.8s cubic-bezier(0.65, 0, 0.45, 1) 0.15s forwards'
+                          animation: 'drawCheckCircle 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.06s forwards'
                         }}
                       />
                       {/* Animated tick drawing in */}
@@ -2400,7 +2400,7 @@ export default function RecruitmentApply({
                         style={{
                           strokeDasharray: 40,
                           strokeDashoffset: 40,
-                          animation: 'drawCheckTick 0.5s cubic-bezier(0.65, 0, 0.45, 1) 0.7s forwards'
+                          animation: 'drawCheckTick 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.28s forwards'
                         }}
                       />
                     </svg>

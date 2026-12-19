@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import logoImg from '../assets/logo.png';
+import { SantaHat } from './Festive';
 
 export default function IntroAnimation({ onComplete }) {
   const [progress, setProgress] = useState(0);
@@ -75,11 +76,14 @@ export default function IntroAnimation({ onComplete }) {
               step >= 2 ? 'scale-100 opacity-100 translate-y-0' : 'scale-75 opacity-0 translate-y-4'
             }`}
           >
-            <img 
+            <span className="relative inline-flex shrink-0">
+              <img 
               src={logoImg} 
               alt="Celestius Logo" 
               className="h-12 sm:h-14 w-auto object-contain"
             />
+              <SantaHat className="-top-4 -left-4 w-9 -rotate-[25deg]" />
+            </span>
           </div>
         </div>
 
