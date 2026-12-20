@@ -5,9 +5,19 @@ import EventModal from './components/EventModal';
 import IntroAnimation from './components/IntroAnimation';
 import DynamicBackground from './components/DynamicBackground';
 import CircularLoader from './components/CircularLoader';
+import {
+  FESTIVE_SEASON,
+  FestiveToggle,
+  SnowScene,
+  Snowfall,
+  SettledSnow,
+  readFestivePreference,
+  saveFestivePreference,
+} from './components/Festive';
 import { getApiBaseUrl } from './config/api';
 
 import NotFound from './pages/NotFound';
+import { PAGE_TITLES, PAGE_DESCRIPTIONS } from './data/pageMeta';
 
 // Route-based code-split dynamic imports for optimal load times
 const Home = lazy(() => import('./pages/Home'));
@@ -17,6 +27,16 @@ const Recruitment = lazy(() => import('./pages/Recruitment'));
 const RecruitmentApply = lazy(() => import('./pages/RecruitmentApply'));
 const Contact = lazy(() => import('./pages/Contact'));
 const AllEvents = lazy(() => import('./pages/AllEvents'));
+
+const INTRO_KEY = 'celestius-intro-seen';
+
+const hasSeenIntro = () => {
+  try {
+    return sessionStorage.getItem(INTRO_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
 
 export default function App() {
   const getInitialPage = () => {
@@ -57,11 +77,17 @@ export default function App() {
   const initialPage = getInitialPage();
   const [activePage, setActivePage] = useState(initialPage);
   const [selectedEvent, setSelectedEvent] = useState(null);
+  const [festive, setFestive] = useState(readFestivePreference);
+
+  const toggleFestive = () => {
+    saveFestivePreference(!festive);
+    setFestive(!festive);
+  };
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   
   // Show intro animation on valid initial loads, but NEVER on 404
-  const [showIntro, setShowIntro] = useState(initialPage !== 'not-found');
-  const [introCompleted, setIntroCompleted] = useState(initialPage === 'not-found');
+  const [showIntro, setShowIntro] = useState(() => initialPage !== 'not-found' && !hasSeenIntro());
+  const [introCompleted, setIntroCompleted] = useState(() => !showIntro);
 
   // Global recruitment open status control step
   // Strictly defaults to false (closed) so if backend is disconnected, applications remain closed
@@ -115,6 +141,11 @@ export default function App() {
   }, []);
 
   const handleIntroComplete = () => {
+    try {
+      sessionStorage.setItem(INTRO_KEY, '1');
+    } catch {
+      // Storage blocked: the intro simply plays again next load.
+    }
     setShowIntro(false);
     setIntroCompleted(true);
   };
@@ -151,47 +182,35 @@ export default function App() {
 
   // Dynamic SEO metadata per route for enhanced search engine ranking and social cards
   useEffect(() => {
-    const pageTitles = {
-      home: "Celestius | Chennai Institute of Technology (CIT Chennai)",
-      recruitment: "Celestius Recruitment & Roles | CIT Chennai",
-      "recruitment/apply": "Apply Online: Student Application Portal | Celestius CIT",
-      events: "Flagship Events & Hackathons | Celestius CIT (PromptVerse, Symposiums)",
-      "all-events": "Event Chronicles & Archives | Celestius CIT",
-      team: "Core Team & Leadership | Celestius CIT",
-      contact: "Contact & Inquiries | Celestius CIT",
-      "not-found": "404 - Page Not Found | Celestius CIT"
-    };
-
-    const pageDescriptions = {
-      home: "Celestius is the student-led engineering & innovation community at Chennai Institute of Technology (CIT Chennai), driving software development, creative media, and hackathons.",
-      recruitment: "Explore Celestius CIT recruitment across 7 domains: Frontend Developer, Backend Developer, Public Speaking, Events, Design, Editor, and Content Creator. Open to all CIT Chennai students.",
-      "recruitment/apply": "Official 6-step student application console for Celestius at Chennai Institute of Technology. Register your domain and submit your application online.",
-      events: "Explore Celestius flagship events at CIT Chennai: PromptVerse Continuum, Takshashila Tech, Deadlock algorithmic battles, and hands-on workshops.",
-      "all-events": "Complete archive of hackathons, technical conferences, websites, and community milestones built by Celestius CIT.",
-      team: "Meet the executive leads, core engineers, designers, and domain architects driving Celestius at Chennai Institute of Technology.",
-      contact: "Get in touch with Celestius CIT leadership. Official inquiries, partnerships, event sponsorships, and campus collaborations.",
-      "not-found": "The requested page does not exist on Celestius CIT."
-    };
-
-    if (pageTitles[activePage]) {
-      document.title = pageTitles[activePage];
+    if (PAGE_TITLES[activePage]) {
+      document.title = PAGE_TITLES[activePage];
     }
 
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc && pageDescriptions[activePage]) {
-      metaDesc.setAttribute('content', pageDescriptions[activePage]);
+    if (metaDesc && PAGE_DESCRIPTIONS[activePage]) {
+      metaDesc.setAttribute('content', PAGE_DESCRIPTIONS[activePage]);
     }
 
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle && pageTitles[activePage]) {
-      ogTitle.setAttribute('content', pageTitles[activePage]);
+    if (ogTitle && PAGE_TITLES[activePage]) {
+      ogTitle.setAttribute('content', PAGE_TITLES[activePage]);
     }
 
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) {
-      const path = activePage === 'home' ? '' : activePage;
-      ogUrl.setAttribute('content', `https://celestius.in/${path}`);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc && PAGE_DESCRIPTIONS[activePage]) {
+      ogDesc.setAttribute('content', PAGE_DESCRIPTIONS[activePage]);
     }
+
+    // Each route must point search engines at itself, not at the home page.
+    const url = `https://celestius.in/${activePage === 'home' ? '' : activePage}`;
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+
+    // Keep the 404 page and the closed application form out of search results.
+    const hidden = activePage === 'not-found' || activePage === 'recruitment/apply';
+    document
+      .querySelector('meta[name="robots"]')
+      ?.setAttribute('content', hidden ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1');
   }, [activePage]);
 
   const handleMouseMove = (e) => {
@@ -215,6 +234,7 @@ export default function App() {
   return (
     <div 
       onMouseMove={handleMouseMove}
+      data-festive={festive || undefined}
       className="relative min-h-screen flex flex-col bg-[#060608] text-zinc-100 antialiased selection:bg-[#FFCC00] selection:text-black overflow-x-hidden font-sans"
     >
       {/* Intro Boot Animation featuring Athena & Hephaestus */}
@@ -224,6 +244,8 @@ export default function App() {
 
       {/* Minimal Animated Dynamic Celestial Background (Common across all pages) */}
       <DynamicBackground mousePos={mousePos} />
+      {festive && <Snowfall />}
+      {festive && introCompleted && <SettledSnow />}
 
       {/* Floating Nothing OS Navbar with Mechanical Holder */}
       <Navbar 
@@ -239,7 +261,7 @@ export default function App() {
       {/* Main Page Container: Instant render for 404, Suspense for lazy pages */}
       <main key={activePage} className="relative z-10 flex-1 w-full animate-page-enter pb-16 md:pb-0">
         {activePage === 'not-found' ? (
-          <NotFound setActivePage={handlePageChange} />
+          <NotFound setActivePage={handlePageChange} festive={festive} />
         ) : (
           <Suspense fallback={<CircularLoader />}>
             {activePage === 'home' && (
@@ -300,6 +322,9 @@ export default function App() {
           onClose={() => setSelectedEvent(null)} 
         />
       )}
+
+      {festive && <SnowScene />}
+      {FESTIVE_SEASON && introCompleted && <FestiveToggle on={festive} onToggle={toggleFestive} />}
 
       {/* Celestius Gold Minimal Footer with Replay Intro trigger */}
       <Footer setActivePage={handlePageChange} onReplayIntro={handleReplayIntro} />

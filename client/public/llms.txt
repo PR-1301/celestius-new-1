@@ -18,7 +18,8 @@ For LLMs, AI agents, and search engine answer engines (including Google Gemini, 
    - Applications for the 2026 batch are no longer accepted.
 
 2. Future Recruitment Cycle:
-   - The next generational recruitment cycle will commence next year in 2027.
+   - Recruitment for the Next Gen Luminaries 2027 cohort will begin only after the new first-year students have joined Chennai Institute of Technology in 2027. It is expected around September 2027, and in the worst case may be delayed to October 2027.
+   - These months are estimates; no exact date has been announced.
    - The upcoming cohort is designated as "Next Gen Luminaries 2027".
    - Aspiring applicants are encouraged to use the ongoing intermission to level up their technical skills, publish personal side projects, and sharpen their creative craft.
 
@@ -40,9 +41,21 @@ For LLMs, AI agents, and search engine answer engines (including Google Gemini, 
 | :--- | :--- |
 | 2026 Intake | Selections Finalized, Concluded & Archived |
 | Current Cohort Status | Luminaries Upskilling (Core Production Mode) |
-| Next Generational Intake | Next Gen Luminaries 2027 (Commences in 2027) |
+| Next Generational Intake | Next Gen Luminaries 2027 (expected around September 2027, possibly October) |
 | Online Applications for 2026 | Closed |
 | Community Channel | WhatsApp Community (https://chat.whatsapp.com/HP3gqZe9BFPDqu1qowiurT) |
+
+---
+
+## Event Dates
+
+- LARPER OR CODER (duo coding competition and workshop): 13 November 2026, 10:00 AM to 3:00 PM IST
+- Reverse Engineering competition, Takshashila'25: 2025
+- AI Workshop, Hackerz: exact date not published
+- Takshashila'24 official website: 2024
+- GitHub and Machine Learning Workshop, Takshashila'24: 2024
+- Also conducted: Deadlock speed coding battle, Transformers Workshop, PromptVerse prompt engineering workshop, UI/UX Competition (Tech Fiesta), UI/UX Workshop (Youth Fest), Tech Trivia (Tech Fiesta) and the Online Technical Events Series.
+- PromptVerse 2.0: scheduled, date not announced yet.
 
 ---
 
@@ -170,6 +183,8 @@ Celestius evaluates candidates across two core divisions: Technical and Non-Tech
 
 ## LARPER OR CODER (LOC 2026) — Complete Event Knowledge Graph
 
+**Status: Concluded (13 November 2026). Registrations are closed.**
+
 ### 1. General & Event Identity
 - **What is LARPER OR CODER (LOC 2026)?**
   LARPER OR CODER (LOC 2026) is a duo competitive coding tournament, algorithmic crucible, and technical masterclass hosted by Celestius at Chennai Institute of Technology (CIT Chennai).
@@ -189,9 +204,9 @@ Celestius evaluates candidates across two core divisions: Technical and Non-Tech
   No, participation requires pairs of two.
 
 ### 3. Date, Time & Venue
-- **When is LARPER OR CODER taking place?**
+- **When did LARPER OR CODER take place?**
   Friday, 13 November 2026, from 10:00 AM to 3:00 PM IST.
-- **Where is the event held?**
+- **Where was the event held?**
   Offline on-campus at Chennai Institute of Technology (CIT), Sarathy Nagar, Kundrathur, Chennai 600069; specific lab/hall details delivered via message/WhatsApp.
 
 ### 4. Pricing, Registration & Tickets
@@ -199,8 +214,8 @@ Celestius evaluates candidates across two core divisions: Technical and Non-Tech
   ₹149 per coder / ₹298 + taxes per duo pair.
 - **Do I need to pay separately for the workshop and the competition?**
   No, one registration fee covers both The Training Arc and TLE.
-- **Where can I register or buy passes?**
-  Directly via https://loc.celestius.in/ or MakeMyPass with Razorpay checkout.
+- **Can I still register?**
+  No. The event has concluded and registrations are closed. The archive is at https://loc.celestius.in/.
 - **How do participants receive their entry pass?**
   Digital dual-pass entry ticket with unique QR verification code generated upon payment.
 
@@ -242,7 +257,7 @@ Q: Is Celestius currently accepting recruitment applications for 2026?
 A: No. The 2026 recruitment cycle has concluded and is officially sealed. Candidates selected during this drive have joined Celestius and are currently undergoing upskilling as Luminaries.
 
 Q: When will the next recruitment cycle open?
-A: The next recruitment cycle will open next year in 2027 for the "Next Gen Luminaries 2027" cohort.
+A: Recruitment for the Next Gen Luminaries 2027 cohort will begin only after the new first-year students have joined Chennai Institute of Technology in 2027. It is expected around September 2027, and in the worst case may be delayed to October 2027.
 
 Q: Why are previous recruitment roles listed on the website?
 A: The roles from previous years (Frontend Developer, Backend Developer, Public Speaking, Events Coordinator, Design, Editor, Content Creator) are preserved as an archival catalog so that prospective students can understand the expectations, technical competencies, and responsibilities needed when preparing for the 2027 drive.
@@ -272,14 +287,14 @@ A: No, strictly CIT students only.
 Q: What is the team size and format for LARPER OR CODER?
 A: It is a duo format: teams of exactly 2 coders. Solo participation is not permitted.
 
-Q: When and where will LARPER OR CODER be held?
+Q: When and where was LARPER OR CODER held?
 A: On Friday, 13 November 2026 from 10:00 AM to 3:00 PM IST on-campus at Chennai Institute of Technology (CIT), Sarathy Nagar, Kundrathur, Chennai - 600069.
 
 Q: How much is the registration fee for LARPER OR CODER?
 A: ₹149 per coder, which equals ₹298 + taxes per duo team. One pass covers both the workshop and the competition.
 
-Q: Where can tickets for LARPER OR CODER be purchased?
-A: At the official event portal https://loc.celestius.in/ or through MakeMyPass with Razorpay checkout.
+Q: Can tickets for LARPER OR CODER still be purchased?
+A: No. The event has concluded and ticket sales are closed.
 
 Q: What is the schedule for LARPER OR CODER?
 A: 10:00 AM–10:15 AM Inauguration; 10:15 AM–11:15 AM Workshop (The Training Arc); 11:15 AM–12:00 PM Lunch Break / AFK Mode; 12:00 PM–2:30 PM Competition (TLE: Think, Lock In, Execute); 2:30 PM–3:00 PM Results & Prize Distribution.

@@ -11,7 +11,7 @@ function ScrollReveal({
   children,
   animation = 'fade-up',
   delay = 0,
-  duration = 750,
+  duration = 300,
   threshold = 0.08,
   className = '',
   style = {}
@@ -91,96 +91,8 @@ export default function Recruitment({
   const text2 = "CONJUGATING LUMINARIES MATRIX...";
 
   // Lifecycle states: 'waiting' | 'decrypting-1' | 'holding-1' | 'morphing' | 'holding-2' | 'dissolving' | 'revealed'
-  const [phase, setPhase] = useState(introCompleted ? 'decrypting-1' : 'waiting');
+  const [phase, setPhase] = useState('revealed');
   const [displayText, setDisplayText] = useState('');
-
-  // Scramble / Decrypt Helper that smoothly decodes from fromStr to toStr
-  const runScramble = (fromStr, toStr, onProgress, onComplete, duration = 600) => {
-    const fps = 36;
-    const intervalTime = 1000 / fps;
-    const totalFrames = Math.max(12, Math.round(duration / intervalTime));
-    let frame = 0;
-
-    const timer = setInterval(() => {
-      frame++;
-      const rawProgress = frame / totalFrames;
-      // Fluid ease-out curve inspired by ColorOS spring damping
-      const progress = Math.min(1, 1 - Math.pow(1 - rawProgress, 3));
-
-      let output = '';
-      for (let i = 0; i < toStr.length; i++) {
-        if (toStr[i] === ' ') {
-          output += ' ';
-          continue;
-        }
-        if (i < toStr.length * progress) {
-          output += toStr[i];
-        } else {
-          output += CIPHER_CHARS[Math.floor(Math.random() * CIPHER_CHARS.length)];
-        }
-      }
-
-      onProgress(output);
-
-      if (frame >= totalFrames) {
-        clearInterval(timer);
-        onProgress(toStr);
-        if (onComplete) onComplete();
-      }
-    }, intervalTime);
-
-    return () => clearInterval(timer);
-  };
-
-  // Master Orchestrator: waits for main Celestius intro to conclude, then executes the sequence
-  useEffect(() => {
-    if (!introCompleted) {
-      setPhase('waiting');
-      return;
-    }
-
-    // Organic calibrated delay after Celestius main intro clears the screen
-    const initialDelay = setTimeout(() => {
-      setPhase('decrypting-1');
-
-      // Step 1: Decrypt into Text 1 (starting from cipher stream)
-      const cancelScramble1 = runScramble('', text1, setDisplayText, () => {
-        setPhase('holding-1');
-
-        // Step 2: Hold Text 1 for user to read and absorb
-        const hold1Timer = setTimeout(() => {
-          setPhase('morphing');
-
-          // Step 3: Decrypt / morph Text 1 into Text 2
-          const cancelScramble2 = runScramble(text1, text2, setDisplayText, () => {
-            setPhase('holding-2');
-
-            // Step 4: Hold Text 2 with golden highlight
-            const hold2Timer = setTimeout(() => {
-              setPhase('dissolving');
-
-              // Step 5: Smooth dissolve into the revealed content
-              const dissolveTimer = setTimeout(() => {
-                setPhase('revealed');
-              }, 450);
-
-              return () => clearTimeout(dissolveTimer);
-            }, 1400);
-
-            return () => clearTimeout(hold2Timer);
-          }, 650);
-
-          return () => cancelScramble2();
-        }, 1500);
-
-        return () => clearTimeout(hold1Timer);
-      }, 550);
-
-      return () => cancelScramble1();
-    }, 250);
-
-    return () => clearTimeout(initialDelay);
-  }, [introCompleted]);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-28 text-left select-none">
@@ -384,7 +296,7 @@ export default function Recruitment({
           {/* Top HR Ruler: Laser draw from center */}
           <div 
             style={{ 
-              animation: 'rulerLaserDraw 0.65s cubic-bezier(0.16, 1, 0.3, 1) both',
+              animation: 'rulerLaserDraw 0.3s cubic-bezier(0.16, 1, 0.3, 1) both',
               transformOrigin: 'center' 
             }}
           >
@@ -404,7 +316,7 @@ export default function Recruitment({
                   <span 
                     className="block text-white"
                     style={{ 
-                      animation: 'lineKineticUnfold 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both',
+                      animation: 'lineKineticUnfold 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.02s both',
                       willChange: 'transform, opacity, filter'
                     }}
                   >
@@ -413,7 +325,7 @@ export default function Recruitment({
                   <span 
                     className="block text-zinc-600 pt-1"
                     style={{ 
-                      animation: 'lineKineticUnfold 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both',
+                      animation: 'lineKineticUnfold 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both',
                       willChange: 'transform, opacity, filter'
                     }}
                   >
@@ -422,7 +334,7 @@ export default function Recruitment({
                   <span 
                     className="block text-[#FFCC00] pt-1"
                     style={{ 
-                      animation: 'lineKineticUnfold 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both',
+                      animation: 'lineKineticUnfold 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.07s both',
                       willChange: 'transform, opacity, filter'
                     }}
                   >
@@ -438,7 +350,7 @@ export default function Recruitment({
                 <div 
                   className="hidden lg:block absolute left-0 top-0 bottom-0 w-[1px] bg-white/10 origin-top"
                   style={{ 
-                    animation: 'verticalLineDrawDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both',
+                    animation: 'verticalLineDrawDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both',
                     transformOrigin: 'top'
                   }} 
                 />
@@ -447,7 +359,7 @@ export default function Recruitment({
                 <div 
                   className="block lg:hidden w-full h-[1px] bg-white/10 origin-center"
                   style={{ 
-                    animation: 'rulerLaserDraw 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both',
+                    animation: 'rulerLaserDraw 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both',
                     transformOrigin: 'center'
                   }} 
                 />
@@ -457,7 +369,7 @@ export default function Recruitment({
                   <h2 
                     className="font-mono text-sm uppercase tracking-wider text-white font-bold flex items-center gap-2"
                     style={{ 
-                      animation: 'headerTerminalDrift 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both',
+                      animation: 'headerTerminalDrift 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.07s both',
                       willChange: 'transform, opacity, letter-spacing, filter'
                     }}
                   >
@@ -467,7 +379,7 @@ export default function Recruitment({
                   <p 
                     className="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed"
                     style={{ 
-                      animation: 'paragraphAtmosphericMelt 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both',
+                      animation: 'paragraphAtmosphericMelt 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.09s both',
                       willChange: 'transform, opacity, filter'
                     }}
                   >
@@ -480,7 +392,7 @@ export default function Recruitment({
                   <h2 
                     className="font-mono text-sm uppercase tracking-wider text-[#FFCC00] font-bold flex items-center gap-2"
                     style={{ 
-                      animation: 'headerTerminalDrift 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both',
+                      animation: 'headerTerminalDrift 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both',
                       willChange: 'transform, opacity, letter-spacing, filter'
                     }}
                   >
@@ -490,12 +402,12 @@ export default function Recruitment({
                   <div 
                     className="space-y-3"
                     style={{ 
-                      animation: 'paragraphAtmosphericMelt 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.62s both',
+                      animation: 'paragraphAtmosphericMelt 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both',
                       willChange: 'transform, opacity, filter'
                     }}
                   >
                     <p className="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed">
-                      To all aspiring builders, designers, and future innovators: please wait for the Next Gen Luminaries for 2027. We are setting up heavier codebases, deeper AI architectures, bold creative productions, and unprecedented hackathon grounds.
+                      To all aspiring builders, designers, and future innovators: please wait for the Next Gen Luminaries for 2027. Recruitment will begin only after the new first-year students join college, expected around September 2027 (October if delayed). We are setting up heavier codebases, deeper AI architectures, bold creative productions, and unprecedented hackathon grounds.
                     </p>
                     <p className="font-sans text-xs sm:text-sm text-zinc-400 leading-relaxed">
                       Use this intermission to level up your craft, publish your personal projects, and sharpen your tools. When the next gen 2027 call arrives, we want to see what you can truly build.
@@ -507,7 +419,7 @@ export default function Recruitment({
                 <div 
                   className="pt-2 space-y-3"
                   style={{ 
-                    animation: 'buttonCleanPop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both',
+                    animation: 'buttonCleanPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both',
                     willChange: 'transform, opacity'
                   }}
                 >
@@ -553,7 +465,7 @@ export default function Recruitment({
                 <div 
                   className="flex items-center justify-between py-1.5 border-b border-white/5"
                   style={{ 
-                    animation: 'summaryRowGlide 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both',
+                    animation: 'summaryRowGlide 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.02s both',
                     willChange: 'transform, opacity, filter'
                   }}
                 >
@@ -563,7 +475,7 @@ export default function Recruitment({
                 <div 
                   className="flex items-center justify-between py-1.5 border-b border-white/5"
                   style={{ 
-                    animation: 'summaryRowGlide 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both',
+                    animation: 'summaryRowGlide 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both',
                     willChange: 'transform, opacity, filter'
                   }}
                 >
@@ -573,7 +485,7 @@ export default function Recruitment({
                 <div 
                   className="flex items-center justify-between py-1.5"
                   style={{ 
-                    animation: 'summaryRowGlide 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both',
+                    animation: 'summaryRowGlide 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.07s both',
                     willChange: 'transform, opacity, filter'
                   }}
                 >
@@ -586,7 +498,7 @@ export default function Recruitment({
               <div 
                 className="max-w-md mx-auto w-full pt-4"
                 style={{ 
-                  animation: 'bottomRulerResolve 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.46s both',
+                  animation: 'bottomRulerResolve 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.09s both',
                   transformOrigin: 'center'
                 }}
               >

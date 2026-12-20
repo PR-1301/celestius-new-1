@@ -1,6 +1,6 @@
 import varunPhoto from '../assets/team/IMG_5972.JPG?url';
 import ponnurajPhoto from '../assets/team/ponnuraj.jpeg';
-import aakashPhoto from '../assets/team/aakashraj-s.png';
+import aakashPhoto from '../assets/team/aakashraj-s.jpg';
 import kishorePhoto from '../assets/team/kishore-kv.jpeg';
 import vishnuPhoto from '../assets/team/vishnu.jpeg'
 

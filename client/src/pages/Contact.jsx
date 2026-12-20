@@ -290,7 +290,7 @@ export default function Contact({ introCompleted = true }) {
     }
   }, [introCompleted]);
 
-  const getAnimStyle = (animName, delaySec, duration = '0.65s') => {
+  const getAnimStyle = (animName, delaySec, duration = '0.3s') => {
     if (!introCompleted) {
       return { opacity: 0 };
     }
@@ -378,7 +378,7 @@ export default function Contact({ introCompleted = true }) {
         className="relative w-full bg-[#07070a]/92 border border-white/20 rounded-[28px] overflow-hidden flex flex-col md:flex-row text-left backdrop-blur-3xl shadow-2xl"
         style={{
           boxShadow: '0 0 70px rgba(255,204,0,0.22), 0 35px 90px rgba(0,0,0,0.95)',
-          ...getAnimStyle('scrollRevealUp', 0.1, '0.7s')
+          ...getAnimStyle('scrollRevealUp', 0.1, '0.3s')
         }}
       >
         {/* ======================================================== */}
@@ -647,7 +647,7 @@ export default function Contact({ introCompleted = true }) {
                 />
                 <div 
                   className="absolute -inset-3 rounded-full border border-emerald-400/20 pointer-events-none"
-                  style={{ animation: 'submissionPulseRing 2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s infinite' }}
+                  style={{ animation: 'submissionPulseRing 2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.16s infinite' }}
                 />
                 
                 {/* 3D Origami Hummingbird Arrived at Destination */}
@@ -659,7 +659,7 @@ export default function Contact({ introCompleted = true }) {
 
                 <div 
                   className="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-500/20 via-emerald-900/30 to-emerald-950/70 border border-emerald-400/40 flex items-center justify-center shadow-[0_0_35px_rgba(16,185,129,0.35)] z-10"
-                  style={{ animation: 'submissionBadgePop 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards' }}
+                  style={{ animation: 'submissionBadgePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards' }}
                 >
                   <svg className="w-12 h-12" viewBox="0 0 52 52" fill="none">
                     <circle cx="26" cy="26" r="22" stroke="currentColor" strokeWidth="2.5" className="text-emerald-500/25" />
@@ -670,7 +670,7 @@ export default function Contact({ introCompleted = true }) {
                         strokeDashoffset: 140,
                         transformOrigin: 'center',
                         transform: 'rotate(-90deg)',
-                        animation: 'drawCheckCircle 0.8s cubic-bezier(0.65, 0, 0.45, 1) 0.15s forwards'
+                        animation: 'drawCheckCircle 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.06s forwards'
                       }}
                     />
                     <path 
@@ -678,7 +678,7 @@ export default function Contact({ introCompleted = true }) {
                       style={{
                         strokeDasharray: 40,
                         strokeDashoffset: 40,
-                        animation: 'drawCheckTick 0.5s cubic-bezier(0.65, 0, 0.45, 1) 0.7s forwards'
+                        animation: 'drawCheckTick 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.28s forwards'
                       }}
                     />
                   </svg>

@@ -13,7 +13,7 @@ function ScrollReveal({
   children,
   animation = 'fade-up',
   delay = 0,
-  duration = 650,
+  duration = 300,
   threshold = 0.08,
   className = '',
   style = {}
@@ -129,7 +129,7 @@ function AthenaShowpiece() {
         <div className="relative">
           <img 
             src={athenaImg} 
-            alt="Athena - Goddess of Wisdom & Strategy" 
+            alt="Athena - Goddess of Wisdom & Strategy" decoding="async" 
             className={`h-[340px] sm:h-[420px] lg:h-[480px] w-auto object-contain transition-all duration-300 ${
               isHovered 
                 ? 'opacity-100 brightness-125 contrast-125' 
@@ -216,7 +216,7 @@ export default function Home({
               style={{ 
                 fontFamily: "'VT323', monospace",
                 ...(introCompleted
-                  ? { animation: 'heroReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both' }
+                  ? { animation: 'heroReveal 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both' }
                   : { opacity: 0 })
               }} 
               className="font-ndot text-5xl sm:text-7xl lg:text-8xl text-white tracking-tight leading-[0.98] uppercase font-normal"
@@ -229,7 +229,7 @@ export default function Home({
             <p 
               style={
                 introCompleted
-                  ? { animation: 'heroReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both' }
+                  ? { animation: 'heroReveal 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both' }
                   : { opacity: 0 }
               }
               className="text-sm sm:text-base text-zinc-400 leading-relaxed font-sans max-w-lg pt-1"
@@ -243,20 +243,11 @@ export default function Home({
           <div 
             style={
               introCompleted
-                ? { animation: 'heroReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both' }
+                ? { animation: 'heroReveal 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both' }
                 : { opacity: 0 }
             }
             className="flex flex-wrap items-center gap-3 pt-2"
           >
-            <button
-              onClick={() => setActivePage('recruitment')}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FFCC00] text-black font-mono text-xs font-bold hover:bg-[#FFE066] active:scale-95 transition-all shadow-lg shadow-[#FFCC00]/15 cursor-pointer"
-            >
-              <span>EXPLORE RECRUITMENT</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-
-
             <a
               href="https://chat.whatsapp.com/HP3gqZe9BFPDqu1qowiurT"
               target="_blank"
@@ -271,7 +262,7 @@ export default function Home({
               >
                 <path d="M17.472 14.382c-.301-.15-1.78-.878-2.056-.978-.276-.1-.476-.15-.677.15-.2.301-.777.978-.952 1.179-.175.2-.351.226-.652.075-.301-.15-1.272-.469-2.423-1.496-.896-.799-1.5-1.786-1.676-2.087-.175-.301-.019-.464.132-.614.136-.135.301-.351.451-.527.151-.175.201-.3.301-.501.101-.2.05-.376-.025-.526-.075-.15-.677-1.633-.928-2.235-.245-.586-.494-.506-.677-.516-.175-.01-.376-.01-.577-.01s-.527.075-.802.376c-.276.301-1.053 1.028-1.053 2.508 0 1.479 1.078 2.908 1.228 3.109.15.2 2.122 3.24 5.141 4.544.718.31 1.279.496 1.716.635.721.23 1.377.198 1.896.12.578-.087 1.78-.727 2.03-1.429.251-.702.251-1.304.176-1.429-.075-.125-.276-.2-.577-.35zM12.042 21.84c-1.77 0-3.504-.475-5.029-1.375l-.36-.213-3.738.98.997-3.644-.235-.374a9.78 9.78 0 0 1-1.502-5.234c0-5.419 4.409-9.828 9.832-9.828 2.625 0 5.093 1.023 6.949 2.88 1.856 1.856 2.878 4.325 2.877 6.95 0 5.42-4.408 9.83-9.786 9.83zm0-17.75c-4.367 0-7.92 3.553-7.92 7.92 0 1.396.365 2.76 1.058 3.966l.164.286-.628 2.296 2.348-.616.276.164a7.886 7.886 0 0 0 4.698 1.5c4.366 0 7.92-3.554 7.92-7.92 0-2.115-.824-4.103-2.32-5.598a7.883 7.883 0 0 0-5.596-2.098z"/>
               </svg>
-              <span>WHATSAPP COMMUNITY</span>
+              <span>JOIN THE COMMUNITY</span>
             </a>
           </div>
 
@@ -281,7 +272,7 @@ export default function Home({
         <div 
           style={
             introCompleted
-              ? { animation: 'statueReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both' }
+              ? { animation: 'statueReveal 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both' }
               : { opacity: 0 }
           }
           className="lg:col-span-5 flex justify-center lg:justify-end"
@@ -291,144 +282,7 @@ export default function Home({
 
       </section>
 
-      {/* 2. Recruitment Information Section (Open Architectural Layout - Non-Container) */}
-      <section className="border-t border-white/10 pt-16 sm:pt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          
-          {/* Left Side: Status Beacon & Large Typography */}
-          <div className="lg:col-span-5 space-y-4">
-            <ScrollReveal animation="fade-up" delay={0}>
-              {/* Live Status Indicator */}
-              <div className="flex items-center gap-2.5">
-                <span className="relative flex h-2 w-2">
-                  <span 
-                    className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                      recruitmentOpenStatus ? 'bg-[#FFCC00]' : 'bg-amber-400'
-                    }`} 
-                  />
-                  <span 
-                    className={`relative inline-flex rounded-full h-2 w-2 ${
-                      recruitmentOpenStatus ? 'bg-[#FFCC00]' : 'bg-amber-400'
-                    }`} 
-                  />
-                </span>
-                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-zinc-400">
-                  // ADMISSIONS PIPELINE
-                </span>
-                <span className="text-zinc-600 font-mono text-xs">•</span>
-                <span 
-                  className={`font-mono text-[11px] font-bold uppercase tracking-wider ${
-                    recruitmentOpenStatus ? 'text-[#FFCC00]' : 'text-amber-400'
-                  }`}
-                >
-                  {recruitmentOpenStatus ? 'STATUS: LIVE' : 'STATUS: OPENING SOON'}
-                </span>
-              </div>
-            </ScrollReveal>
-
-            {/* Display Headline */}
-            <ScrollReveal animation="fade-up" delay={60}>
-              <h2 
-                className="font-ndot text-4xl sm:text-6xl lg:text-7xl text-white uppercase tracking-wide leading-[0.95]"
-                style={{ fontFamily: "'VT323', monospace" }}
-              >
-                {recruitmentOpenStatus ? (
-                  <>
-                    RECRUITMENT <br />
-                    <span className="text-[#FFCC00]">IS NOW LIVE.</span>
-                  </>
-                ) : (
-                  <>
-                    RECRUITMENT <br />
-                    <span className="text-[#FFCC00]">OPENING SOON.</span>
-                  </>
-                )}
-              </h2>
-
-              <p className="font-mono text-xs text-zinc-500 tracking-wider pt-2">
-                [ COHORT 2026 // CIT CAMPUS ]
-              </p>
-            </ScrollReveal>
-          </div>
-
-          {/* Right Side: Narrative, Tracks & Action Triggers */}
-          <div className="lg:col-span-7 space-y-6 lg:pl-6 lg:border-l lg:border-white/10">
-            <ScrollReveal animation="fade-up" delay={100}>
-              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-sans max-w-xl">
-                {recruitmentOpenStatus ? (
-                  "Celestius recruitment is officially open for first-year engineering students across all departments of Chennai Institute of Technology. Step up to build production software, design cutting-edge digital experiences, host large-scale hackathons, and represent CIT in national competitions."
-                ) : (
-                  "Preparation for the 2026 recruitment cohort is currently underway. We will soon be opening intake for passionate first-year student developers, designers, video creators, and event architects. Get ready for joining the crew, polish your portfolio, and stay tuned for the official launch."
-                )}
-              </p>
-            </ScrollReveal>
-
-            {/* Division Tracks Pills */}
-            <ScrollReveal animation="fade-up" delay={150}>
-              <div className="flex flex-wrap gap-2 font-mono text-xs">
-                <span className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FFCC00]" />
-                  TECHNICAL [FRONTEND & BACKEND]
-                </span>
-                <span className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-                  CREATIVE [UI/UX & VIDEO]
-                </span>
-                <span className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  OPERATIONS [EVENTS & SPEAKING]
-                </span>
-              </div>
-            </ScrollReveal>
-
-            {/* Action Buttons */}
-            <ScrollReveal animation="fade-up" delay={200}>
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                {recruitmentOpenStatus ? (
-                  <>
-                    <button
-                      onClick={() => setActivePage('recruitment/apply')}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FFCC00] text-black font-mono text-xs font-bold hover:bg-[#FFE066] active:scale-95 transition-all shadow-lg shadow-[#FFCC00]/15 cursor-pointer"
-                    >
-                      <Send className="w-3.5 h-3.5" />
-                      <span>APPLY HERE</span>
-                    </button>
-
-                    <button
-                      onClick={() => setActivePage('recruitment')}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black/60 text-white font-mono text-xs border border-white/20 hover:border-[#FFCC00]/50 hover:text-[#FFCC00] active:scale-95 transition-all cursor-pointer"
-                    >
-                      <span>VIEW ALL ROLES</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      onClick={() => setActivePage('recruitment')}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FFCC00] text-black font-mono text-xs font-bold hover:bg-[#FFE066] active:scale-95 transition-all shadow-lg shadow-[#FFCC00]/15 cursor-pointer"
-                    >
-                      <span>EXPLORE ROLES & TRACKS</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-
-                    <button
-                      onClick={() => setActivePage('team')}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black/60 text-white font-mono text-xs border border-white/20 hover:border-[#FFCC00]/50 hover:text-[#FFCC00] active:scale-95 transition-all cursor-pointer"
-                    >
-                      <span>MEET OUR COMMUNITY</span>
-                      <Users className="w-3.5 h-3.5" />
-                    </button>
-                  </>
-                )}
-              </div>
-            </ScrollReveal>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 3. Explore & Discover Celestius Section (Athena on Left, Typography & Actions on Right) */}
+      {/* 2. Explore & Discover Celestius Section (Athena on Left, Typography & Actions on Right) */}
       <section className="border-t border-white/10 pt-16 sm:pt-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
@@ -502,6 +356,143 @@ export default function Home({
                   <span>MEET THE TEAM</span>
                   <Users className="w-3.5 h-3.5" />
                 </button>
+              </div>
+            </ScrollReveal>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 3. Recruitment Information Section (Open Architectural Layout - Non-Container) */}
+      <section className="border-t border-white/10 pt-16 sm:pt-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          
+          {/* Left Side: Status Beacon & Large Typography */}
+          <div className="lg:col-span-5 space-y-4">
+            <ScrollReveal animation="fade-up" delay={0}>
+              {/* Live Status Indicator */}
+              <div className="flex items-center gap-2.5">
+                <span className="relative flex h-2 w-2">
+                  <span 
+                    className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                      recruitmentOpenStatus ? 'bg-[#FFCC00]' : 'bg-amber-400'
+                    }`} 
+                  />
+                  <span 
+                    className={`relative inline-flex rounded-full h-2 w-2 ${
+                      recruitmentOpenStatus ? 'bg-[#FFCC00]' : 'bg-amber-400'
+                    }`} 
+                  />
+                </span>
+                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+                  // ADMISSIONS PIPELINE
+                </span>
+                <span className="text-zinc-600 font-mono text-xs">•</span>
+                <span 
+                  className={`font-mono text-[11px] font-bold uppercase tracking-wider ${
+                    recruitmentOpenStatus ? 'text-[#FFCC00]' : 'text-amber-400'
+                  }`}
+                >
+                  {recruitmentOpenStatus ? 'STATUS: LIVE' : 'STATUS: OPENING SOON FOR 2027'}
+                </span>
+              </div>
+            </ScrollReveal>
+
+            {/* Display Headline */}
+            <ScrollReveal animation="fade-up" delay={60}>
+              <h2 
+                className="font-ndot text-4xl sm:text-6xl lg:text-7xl text-white uppercase tracking-wide leading-[0.95]"
+                style={{ fontFamily: "'VT323', monospace" }}
+              >
+                {recruitmentOpenStatus ? (
+                  <>
+                    RECRUITMENT <br />
+                    <span className="text-[#FFCC00]">IS NOW LIVE.</span>
+                  </>
+                ) : (
+                  <>
+                    RECRUITMENT <br />
+                    <span className="text-[#FFCC00]">OPENS SOON FOR 2027.</span>
+                  </>
+                )}
+              </h2>
+
+              <p className="font-mono text-xs text-zinc-500 tracking-wider pt-2">
+                [ COHORT {recruitmentOpenStatus ? '2026' : '2027'} // CIT CAMPUS ]
+              </p>
+            </ScrollReveal>
+          </div>
+
+          {/* Right Side: Narrative, Tracks & Action Triggers */}
+          <div className="lg:col-span-7 space-y-6 lg:pl-6 lg:border-l lg:border-white/10">
+            <ScrollReveal animation="fade-up" delay={100}>
+              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-sans max-w-xl">
+                {recruitmentOpenStatus ? (
+                  "Celestius recruitment is officially open for first-year engineering students across all departments of Chennai Institute of Technology. Step up to build production software, design cutting-edge digital experiences, host large-scale hackathons, and represent CIT in national competitions."
+                ) : (
+                  "The 2026 intake has concluded. Recruitment for the 2027 cohort will begin only after the new first-year students join college (expected around September 2027, or October if delayed), and is open to passionate first-year student developers, designers, video creators, and event architects. Join the crew, polish your portfolio, and stay tuned for the official launch."
+                )}
+              </p>
+            </ScrollReveal>
+
+            {/* Division Tracks Pills */}
+            <ScrollReveal animation="fade-up" delay={150}>
+              <div className="flex flex-wrap gap-2 font-mono text-xs">
+                <span className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FFCC00]" />
+                  TECHNICAL [FRONTEND & BACKEND]
+                </span>
+                <span className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                  CREATIVE [UI/UX & VIDEO]
+                </span>
+                <span className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  OPERATIONS [EVENTS & SPEAKING]
+                </span>
+              </div>
+            </ScrollReveal>
+
+            {/* Action Buttons */}
+            <ScrollReveal animation="fade-up" delay={200}>
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                {recruitmentOpenStatus ? (
+                  <>
+                    <button
+                      onClick={() => setActivePage('recruitment/apply')}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FFCC00] text-black font-mono text-xs font-bold hover:bg-[#FFE066] active:scale-95 transition-all shadow-lg shadow-[#FFCC00]/15 cursor-pointer"
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>APPLY HERE</span>
+                    </button>
+
+                    <button
+                      onClick={() => setActivePage('recruitment')}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black/60 text-white font-mono text-xs border border-white/20 hover:border-[#FFCC00]/50 hover:text-[#FFCC00] active:scale-95 transition-all cursor-pointer"
+                    >
+                      <span>VIEW ALL ROLES</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      onClick={() => setActivePage('recruitment')}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FFCC00] text-black font-mono text-xs font-bold hover:bg-[#FFE066] active:scale-95 transition-all shadow-lg shadow-[#FFCC00]/15 cursor-pointer"
+                    >
+                      <span>EXPLORE ROLES & TRACKS</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+
+                    <button
+                      onClick={() => setActivePage('team')}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black/60 text-white font-mono text-xs border border-white/20 hover:border-[#FFCC00]/50 hover:text-[#FFCC00] active:scale-95 transition-all cursor-pointer"
+                    >
+                      <span>MEET OUR COMMUNITY</span>
+                      <Users className="w-3.5 h-3.5" />
+                    </button>
+                  </>
+                )}
               </div>
             </ScrollReveal>
           </div>
